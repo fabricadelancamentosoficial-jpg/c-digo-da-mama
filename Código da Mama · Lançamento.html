@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Código da Mama · Lançamento</title>
+<meta name="claude:search" content="Plano de lançamento de uma semana para um curso online de amamentação, organizado em abas: visão geral, participação da família, roteiro de stories dia a dia, lista de bastidores, ajustes de perfil e rotina pós-lançamento. Visual limpo em tons nude e areia, cartões claros e navegação por pílulas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  limpo e calmo, como um app bem feito: muito ar, poucos elementos, nada decorativo
+   IDEA   o mesmo formato do material do Signature (cartão de abertura, pílulas, cartões de conteúdo), na pele do Código da Mama
+   PICTURE o cartão de abertura com o nome do curso em serifa e a semana em sete pílulas
+   COLOUR areia clara, cartões brancos, tinta cacau, nude dourado como único acento
+   TYPE   Inter em tudo; Cormorant só no nome do curso, como no criativo oficial
+   LAYOUT coluna central de 920px; abas em pílulas; no celular tudo empilha */
+:root{color-scheme:light dark;--bg:light-dark(#f5f0ea,#141110);--card:light-dark(#ffffff,#1d1917);--card2:light-dark(#faf7f3,#25201d);--line:light-dark(#ece3d9,#302925);--ink:light-dark(#2a211b,#f1ebe5);--soft:light-dark(#8a7868,#a99887);--acc:light-dark(#a3815b,#cfab84);--acc-bg:light-dark(#f3ebe1,#2c241e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+p{margin:0}
+.wrap{max-width:920px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:14px;color:var(--soft)}
+.top b{color:var(--ink);font-weight:600;font-size:15px}
+.hero{margin-top:8px;border-radius:24px;padding:clamp(36px,6vw,64px) clamp(20px,4vw,48px);text-align:center;background:radial-gradient(120% 90% at 85% 10%,light-dark(#ffffff,#3a2f27) 0%,transparent 55%),linear-gradient(140deg,light-dark(#efe5d9,#221c18),light-dark(#e2d1bd,#2e251f));border:1px solid var(--line)}
+.hero small{font-size:13px;color:var(--soft);font-weight:500}
+.hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(44px,8vw,76px);letter-spacing:-.01em;line-height:1;margin:14px 0 12px;color:var(--ink)}
+.hero p{color:var(--soft);font-size:16px;max-width:520px;margin:0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px}
+.chip{font-size:13px;font-weight:500;padding:7px 14px;border-radius:99px;background:color-mix(in srgb,var(--card) 60%,transparent);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);white-space:nowrap}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:22px 0 18px;scrollbar-width:none}
+.tab{flex:none;font:inherit;font-size:14px;font-weight:500;color:var(--soft);background:transparent;border:1px solid var(--line);border-radius:99px;padding:11px 18px;cursor:pointer;transition:.15s}
+.tab:hover{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 25%,transparent)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab:focus-visible,.dbtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.panel{display:none;gap:14px;padding-bottom:56px}
+.panel.on{display:grid}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.5vw,32px)}
+.lbl{font-size:13px;font-weight:600;color:var(--acc);margin-bottom:8px;display:block}
+.card h2{font-size:clamp(22px,3vw,26px);margin-bottom:10px}
+.card h3{font-size:17px}
+.txt{color:var(--soft)}
+.txt+.txt{margin-top:10px}
+</style>
+<div class="wrap">
+<div class="top"><b>fábrica.</b><span>Dr. Marco Fernandes</span></div>
+<header class="hero">
+<small>Semana de lançamento do curso do Dr. Marco Fernandes</small>
+<h1>Código da Mama</h1>
+<p>Sete dias para a audiência entender de onde o curso nasceu, antes e depois da abertura das vendas.</p>
+<div class="chips"><span class="chip">Lançamento orgânico</span><span class="chip">Vendas abrem na quinta</span><span class="chip">Divulgação até domingo</span><span class="chip">Esposa no centro</span></div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Seções">
+<button class="tab" role="tab" id="t-geral" aria-controls="geral" aria-selected="true">Visão geral</button>
+<button class="tab" role="tab" id="t-esposa" aria-controls="esposa" aria-selected="false">A esposa</button>
+<button class="tab" role="tab" id="t-dias" aria-controls="dias" aria-selected="false">Dia a dia</button>
+<button class="tab" role="tab" id="t-bastidores" aria-controls="bastidores" aria-selected="false">Bastidores</button>
+<button class="tab" role="tab" id="t-perfil" aria-controls="perfil" aria-selected="false">Perfil</button>
+<button class="tab" role="tab" id="t-depois" aria-controls="depois" aria-selected="false">Depois do lançamento</button>
+</nav>
+
+<style>
+.week{display:grid;gap:0;margin-top:8px}
+.wr{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.wr:first-child{border-top:0}
+.wr b{font-weight:600}
+.wr span{color:var(--soft);font-size:14px;white-space:nowrap}
+.wr.hi b,.wr.hi .d{color:var(--acc)}
+.d{font-size:14px;font-weight:600;color:var(--soft)}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.four .card h3{margin-bottom:6px;font-size:16px}
+.four .card p{font-size:14.5px}
+.when{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:600;color:var(--acc);background:var(--acc-bg);padding:4px 10px;border-radius:99px}
+.reuse .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.reuse .r:first-of-type{border-top:0}
+.reuse .r small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.to{font-size:13px;font-weight:600;background:var(--ink);color:var(--bg);border-radius:99px;padding:6px 12px;white-space:nowrap}
+.sig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sig .card{background:var(--card2)}
+.sig q{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;line-height:1.2;quotes:"“" "”"}
+.sig small{display:block;margin-top:10px;color:var(--soft);font-size:13px}
+@media(max-width:640px){.four,.sig{grid-template-columns:1fr}.wr{grid-template-columns:44px minmax(0,1fr)}.wr span{grid-column:2;white-space:normal}}
+</style>
+<section class="panel on" id="geral" role="tabpanel" aria-labelledby="t-geral">
+<div class="card">
+<span class="lbl">A estratégia</span>
+<h2>Não esperar o calendário para lançar</h2>
+<p class="txt">Usamos alguns dos conteúdos mais estratégicos que já estão previstos no calendário editorial, em outra ordem, para construir uma narrativa ao longo desta semana.</p>
+<p class="txt">Como o curso está pronto, o lançamento é orgânico: vendas abertas na quinta e divulgação até domingo. Sem live obrigatória, sem grupo de lançamento e sem grande operação de captação neste primeiro momento. A ideia é aproveitar a audiência que ele já tem e começar a entender o comportamento de compra desse público.</p>
+</div>
+
+<div class="card">
+<span class="lbl">A semana</span>
+<div class="week">
+<div class="wr"><span class="d">Seg</span><b>Uma novidade especial</b><span>Curiosidade</span></div>
+<div class="wr"><span class="d">Ter</span><b>O que ninguém te ensinou sobre amamentação</b><span>Elevação de consciência</span></div>
+<div class="wr"><span class="d">Qua</span><b>A história que deu origem ao curso</b><span>Conexão e antecipação</span></div>
+<div class="wr hi"><span class="d">Qui</span><b>Apresentação do Código da Mama</b><span>Abertura das vendas</span></div>
+<div class="wr"><span class="d">Sex</span><b>Conheça o curso por dentro</b><span>Percepção de valor</span></div>
+<div class="wr"><span class="d">Sáb</span><b>Respondendo às dúvidas sobre o curso</b><span>Quebra de objeções</span></div>
+<div class="wr"><span class="d">Dom</span><b>Uma conversa com as futuras mães</b><span>Conexão e conversão</span></div>
+</div>
+</div>
+
+<div class="card" style="padding-bottom:12px"><span class="lbl">O que a audiência precisa entender</span><p class="txt">Tudo de maneira natural, com a rotina dele, a esposa, as filhas, os bastidores e a experiência no consultório.</p></div>
+<div class="four">
+<div class="card"><h3>Por que ele decidiu se aprofundar em amamentação</h3><p class="txt">A história das gêmeas, contada por ele e pela esposa.</p><span class="when">Quarta</span></div>
+<div class="card"><h3>O diferencial da formação como obstetra e mastologista</h3><p class="txt">O que o mastologista enxerga que outros profissionais não veem.</p><span class="when">Terça</span></div>
+<div class="card"><h3>Por que aprender sobre amamentação ainda na gestação</h3><p class="txt">Nos stories da terça e no feed da sexta.</p><span class="when">Terça e sexta</span></div>
+<div class="card"><h3>Por que ele criou o Código da Mama e como ajuda</h3><p class="txt">No lançamento e na conversa de domingo, como pai.</p><span class="when">Quinta e domingo</span></div>
+</div>
+
+<div class="card reuse">
+<span class="lbl">Conteúdos antecipados do calendário da Cris</span>
+<p class="txt" style="margin-bottom:8px">São 60 conteúdos em 12 semanas, já alinhados aos pilares de conexão, autoridade e elevação de consciência. A mudança está na ordem e na função comercial de cada um.</p>
+<div class="r"><div>O que o mastologista enxerga que outros profissionais não veem<small>Semana 1</small></div><span class="to">Terça</span></div>
+<div class="r"><div>A madrugada das gêmeas: a esposa, a dor, o protocolo que faltou<small>Semana 4</small></div><span class="to">Quarta</span></div>
+<div class="r"><div>Por que eu criei o Código da Mama<small>Semana 12</small></div><span class="to">Quinta</span></div>
+<div class="r"><div>O que muda na mama durante a gestação<small>Semana 4</small></div><span class="to">Sexta</span></div>
+<div class="r"><div>Por que eu nunca culpo a mãe, culpo a falta de protocolo<small>Semana 7</small></div><span class="to">Domingo</span></div>
+</div>
+
+<div class="sig">
+<div class="card"><q>A mama fala. Você precisa saber ouvir.</q><small>Assinatura verbal criada pela Cris</small></div>
+<div class="card"><q>Amamentação não é mistério. É código, e eu decifro com você.</q><small>Reconhecimento para o produto e para a marca pessoal</small></div>
+</div>
+</section>
+
+<style>
+.pres{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:6px}
+.pd{text-align:center;padding:14px 4px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-size:13px;color:var(--soft)}
+.pd b{display:block;font-size:14px;color:var(--ink);margin-bottom:8px}
+.pd i{display:block;width:10px;height:10px;border-radius:50%;margin:0 auto;background:var(--line)}
+.pd.on{background:var(--acc-bg);border-color:transparent}
+.pd.on i{background:var(--acc)}
+.mom{display:grid;gap:0}
+.mom div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.mom div:first-child{border-top:0}
+.mom b{font-size:14px;color:var(--acc)}
+.mom span{font-size:14.5px}
+.qs{margin:6px 0 0;padding-left:20px;display:grid;gap:8px}
+@media(max-width:520px){.pres{gap:4px}.pd{padding:10px 2px;font-size:0}.pd b{font-size:12px}}
+</style>
+<section class="panel" id="esposa" role="tabpanel" aria-labelledby="t-esposa">
+<div class="card">
+<span class="lbl">Prioridade da semana</span>
+<h2>A esposa é a origem do curso, não uma participação</h2>
+<p class="txt">A história do Código da Mama tem uma origem familiar verdadeira. É um ativo de comunicação que outros produtos de amamentação dificilmente conseguem reproduzir da mesma maneira.</p>
+<p class="txt">Quando o médico apresenta, é autoridade. Quando a mãe que viveu a dor apresenta, é identificação. Nesta semana as duas vozes andam juntas.</p>
+</div>
+<div class="card">
+<span class="lbl">Onde ela aparece</span>
+<div class="pres">
+<div class="pd on"><b>Seg</b><i></i></div><div class="pd"><b>Ter</b><i></i></div><div class="pd on"><b>Qua</b><i></i></div><div class="pd on"><b>Qui</b><i></i></div><div class="pd on"><b>Sex</b><i></i></div><div class="pd"><b>Sáb</b><i></i></div><div class="pd on"><b>Dom</b><i></i></div>
+</div>
+<div class="mom" style="margin-top:14px">
+<div><b>Seg</b><span>Foto do casal anunciando o projeto. Na caixinha, “ela faz parte da história que deu origem a tudo isso” deixa a quarta prometida.</span></div>
+<div><b>Qua</b><span>Foto antiga das gêmeas, ele contando a história e ela em vídeo espontâneo. O dia mais importante da semana.</span></div>
+<div><b>Qui</b><span>Foto do casal abrindo o lançamento.</span></div>
+<div><b>Sex</b><span>Sugestão: ela navega pela plataforma e diz quais aulas gostaria de ter assistido antes das filhas nascerem.</span></div>
+<div><b>Dom</b><span>Momento em família com as filhas e ele falando como pai.</span></div>
+</div>
+</div>
+<div class="card">
+<span class="lbl">Quarta · perguntas para conduzir o vídeo dela</span>
+<ol class="qs">
+<li>O que você imaginava sobre amamentação antes de ter as meninas?</li>
+<li>Qual foi sua maior dificuldade naquele período?</li>
+<li>O que gostaria de ter aprendido ainda durante a gestação?</li>
+<li>Como foi acompanhar o Marco se aprofundando nesse assunto?</li>
+<li>O que significa para você ver esse projeto pronto hoje?</li>
+</ol>
+<p class="txt" style="margin-top:14px">Sem roteiro decorado. Quanto mais verdadeira for essa conversa, melhor.</p>
+</div>
+</section>
+
+<style>
+.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.dbtn{flex:1 0 auto;min-width:64px;font:inherit;font-size:14px;font-weight:500;background:var(--card);color:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 10px;cursor:pointer}
+.dbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dbtn.sale{position:relative}
+.dbtn.sale::after{content:"";position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.day{display:none;gap:14px}
+.day.on{display:grid}
+.dh{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.feed{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-size:15px}
+.feed small{display:block;color:var(--soft);font-size:12.5px;font-weight:500;margin-bottom:2px}
+.st{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.st:first-of-type{border-top:0}
+.st .n{font-size:13px;font-weight:600;color:var(--soft);padding-top:2px}
+.st h4{font-size:15px;font-weight:600}
+.st .say{margin-top:6px;color:var(--ink)}
+.st .say.q{font-style:italic}
+.st .how{margin-top:4px;font-size:14px;color:var(--soft)}
+.stick{margin-top:10px;display:inline-grid;gap:6px;padding:12px 14px;border-radius:14px;background:var(--acc-bg);font-size:14px;max-width:340px}
+.stick span{background:var(--card);border-radius:8px;padding:6px 10px;color:var(--soft);font-size:13.5px}
+.qa div{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;padding:14px 0;border-top:1px solid var(--line);font-size:14.5px}
+.qa div:first-of-type{border-top:0}
+.qa b{font-weight:600}
+.qa span{color:var(--soft)}
+.fill{color:var(--acc)!important;font-weight:600}
+.note{padding:16px 18px;border-radius:14px;background:var(--acc-bg);font-size:14.5px}
+@media(max-width:600px){.st{grid-template-columns:1fr;gap:4px}.qa div{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="panel" id="dias" role="tabpanel" aria-labelledby="t-dias">
+<div class="days" role="group" aria-label="Dias">
+<button class="dbtn" data-d="seg" aria-pressed="true">Seg</button>
+<button class="dbtn" data-d="ter" aria-pressed="false">Ter</button>
+<button class="dbtn" data-d="qua" aria-pressed="false">Qua</button>
+<button class="dbtn sale" data-d="qui" aria-pressed="false">Qui</button>
+<button class="dbtn" data-d="sex" aria-pressed="false">Sex</button>
+<button class="dbtn" data-d="sab" aria-pressed="false">Sáb</button>
+<button class="dbtn" data-d="dom" aria-pressed="false">Dom</button>
+</div>
+
+<div class="day on" id="d-seg">
+<div class="card"><span class="lbl">Segunda-feira</span><h2>Uma novidade especial</h2><p class="txt">Antecipação. Não revelar o produto inteiro ainda.</p><div class="dh"><span class="chip">Curiosidade</span></div></div>
+<div class="card">
+<span class="lbl">Stories</span>
+<div class="st"><span class="n">Story 1</span><div><h4>Foto do casal</h4><p class="how">Uma foto bonita dos dois, de preferência de um momento recente.</p><p class="say">Muito felizes em finalmente poder compartilhar com vocês um projeto muito especial que estamos preparando há algum tempo.</p></div></div>
+<div class="st"><span class="n">Story 2</span><div><h4>Bastidores</h4><p class="how">Mostrar o computador, a plataforma ou algum material do curso, sem revelar tudo.</p><p class="say">Por aqui, ajustando os últimos detalhes. Essa semana vocês vão conhecer!</p></div></div>
+<div class="st"><span class="n">Story 3</span><div><h4>Caixinha de perguntas</h4><div class="stick">Alguém tem ideia do que vem por aí? 👀<span>Escreva sua resposta...</span></div></div></div>
+</div>
+<div class="card qa"><span class="lbl">Se a audiência interagir pouco, estas perguntas viram pauta</span>
+<div><b>Tem a ver com amamentação?</b><span>Tem tudo a ver! É um assunto que faz parte da minha vida profissional e pessoal.</span></div>
+<div><b>É algum projeto para gestantes?</b><span>Também! Inclusive, quero muito que as gestantes conheçam esse projeto.</span></div>
+<div><b>Sua esposa participou?</b><span>Ela faz parte da história que deu origem a tudo isso. Vou contar melhor essa semana.</span></div>
+<div><b>Vai ser para quem mora fora de Brasília também?</b><span>Sim! Essa era uma das coisas mais importantes para mim nesse projeto.</span></div>
+</div>
+</div>
+
+<div class="day" id="d-ter">
+<div class="card"><span class="lbl">Terça-feira</span><h2>O que ninguém te ensinou sobre amamentação</h2><p class="txt">Nos stories, começar mostrando a rotina médica normalmente.</p><div class="dh"><span class="chip">Elevação de consciência</span><span class="chip">Autoridade</span></div><div class="feed"><small>Feed</small>O que o mastologista enxerga na mama durante a amamentação.</div></div>
+<div class="card">
+<span class="lbl">Stories</span>
+<div class="st"><span class="n">Story 1</span><div><h4>Chegando ao consultório</h4><p class="say">Começando os atendimentos por aqui. Uma coisa que sempre me chama atenção é a quantidade de dúvidas que as mulheres ainda têm sobre a própria mama durante a gestação e a amamentação.</p></div></div>
+<div class="st"><span class="n">Story 2</span><div><h4>Vídeo falando com a câmera</h4><p class="say q">“Durante a gestação, é muito comum que as mulheres estudem sobre o parto, montem o enxoval e preparem tudo para a chegada do bebê. Mas poucas chegam realmente preparadas para amamentar. E, como obstetra e mastologista, vejo isso com frequência no consultório.”</p></div></div>
+<div class="st"><span class="n">Story 3</span><div><h4>Enquete</h4><div class="stick">Você estudou sobre amamentação antes de ter seu bebê?<span>Sim, me preparei bastante</span><span>Aprendi depois que nasceu</span><span>Estou grávida agora</span></div></div></div>
+<div class="st"><span class="n">Story 4</span><div><h4>Caixinha de perguntas</h4><div class="stick">Qual é ou foi sua maior dificuldade com a amamentação?<span>Me conta aqui...</span></div></div></div>
+<div class="st"><span class="n">Final</span><div><h4>Fechamento</h4><p class="say q">“Todas essas dúvidas têm muito a ver com o projeto que vou apresentar para vocês essa semana.”</p></div></div>
+</div>
+<div class="card qa"><span class="lbl">Perguntas e respostas sugeridas</span>
+<div><b>É normal sentir muita dor ao amamentar?</b><span>“Uma sensibilidade inicial pode acontecer, mas sentir dor intensa ou persistente não deve ser considerado normal. Precisamos entender o que está causando essa dor.”</span></div>
+<div><b>Estou grávida. Preciso preparar minha mama para amamentar?</b><span>“Você precisa se preparar principalmente com conhecimento. Entender como sua mama funciona, o que acontece após o parto e quais sinais merecem atenção. Isso é algo que gostaria que toda gestante aprendesse.”</span></div>
+<div><b>Tenho muito medo de não ter leite suficiente.</b><span>“Essa é uma preocupação muito comum entre as gestantes. Existem vários fatores envolvidos na produção de leite, e entender como esse processo funciona pode ajudar você a chegar mais preparada para esse momento.”</span></div>
+<div><b>Tive mastite na primeira gestação. Tenho medo de passar por isso novamente.</b><span>“É compreensível, principalmente depois de uma experiência difícil. Vale conversar com seu médico ainda durante a gestação para avaliar seu histórico e receber orientações individualizadas.”</span></div>
+</div>
+</div>
+
+<div class="day" id="d-qua">
+<div class="card"><span class="lbl">Quarta-feira</span><h2>A história por trás do produto</h2><p class="txt">Um dos dias mais importantes. Aqui entram a esposa e a história das gêmeas.</p><div class="dh"><span class="chip">Conexão</span><span class="chip">Antecipação</span></div><div class="feed"><small>Feed</small>A experiência que mudou minha forma de olhar para a amamentação.</div></div>
+<div class="card">
+<span class="lbl">Stories</span>
+<div class="st"><span class="n">Story 1</span><div><h4>Foto antiga das gêmeas</h4><p class="say">Foi nessa fase da nossa vida que comecei a entender a amamentação de uma maneira completamente diferente.</p></div></div>
+<div class="st"><span class="n">Story 2</span><div><h4>Dr. Marco contando a história</h4><p class="say q">“Mesmo sendo médico, quando minhas filhas nasceram, acompanhei de perto as dificuldades que minha esposa enfrentou para amamentar. Aquilo me fez perceber o quanto ainda precisávamos avançar no cuidado com a mama da mulher durante esse período.”</p></div></div>
+<div class="st"><span class="n">Story 3</span><div><h4>Participação da esposa</h4><p class="how">Ela conta espontaneamente, em vídeo, como foi a experiência. As perguntas para conduzir estão na aba A esposa.</p></div></div>
+<div class="st"><span class="n">Story 4</span><div><h4>Bastidores reais do curso</h4><p class="how">Pequenos trechos das gravações, erros de gravação, materiais de estudo ou momentos construindo o projeto.</p><p class="say">Foram muitos estudos, muitas horas de gravação e um projeto que tem um significado muito especial para nós.</p></div></div>
+<div class="st"><span class="n">Story 5</span><div><h4>Contagem regressiva</h4><div class="stick"><b style="font-size:16px">Amanhã · Código da Mama</b><span>Ative o lembrete</span></div></div></div>
+</div>
+</div>
+
+<div class="day" id="d-qui">
+<div class="card"><span class="lbl">Quinta-feira</span><h2>Lançamento oficial</h2><p class="txt">Fixar o post no perfil e disponibilizar o link de compra na bio.</p><div class="dh"><span class="chip">Abertura das vendas</span></div><div class="feed"><small>Feed</small>Post oficial de lançamento do Código da Mama.</div></div>
+<div class="card">
+<span class="lbl">Sequência de stories</span>
+<div class="st"><span class="n">Story 1</span><div><h4>Foto do casal</h4><p class="say">Chegou o dia! Muito felizes em compartilhar esse projeto com vocês.</p></div></div>
+<div class="st"><span class="n">Story 2</span><div><h4>Anúncio em vídeo</h4><p class="say q">“Hoje quero apresentar oficialmente para vocês o Código da Mama, um curso online de orientação médica que criei para acompanhar mulheres em todas as etapas da amamentação, da gestação ao desmame.”</p></div></div>
+<div class="st"><span class="n">Story 3</span><div><h4>Apresentação do produto</h4><p class="how">Mostrar a identidade visual oficial do curso e a plataforma real.</p><p class="say">Um guia médico completo para a jornada da amamentação, da gestação ao desmame.</p></div></div>
+<div class="st"><span class="n">Story 4</span><div><h4>Para quem eu criei esse curso</h4><p class="say q">“Se você está grávida, quer se preparar para amamentar, já está amamentando e tem dúvidas ou está se preparando para o desmame, eu construí esse curso pensando em você.”</p></div></div>
+<div class="st"><span class="n">Story 5</span><div><h4>Diferencial</h4><p class="say">Criado por um médico que entende a mama da mulher antes, durante e depois da gestação.</p></div></div>
+<div class="st"><span class="n">Story 6</span><div><h4>Oferta e link</h4><p class="say">O Código da Mama já está disponível. Você pode começar a assistir às aulas hoje mesmo.</p><div class="stick">Link: Conheça o Código da Mama</div></div></div>
+<div class="st"><span class="n">Story 7</span><div><h4>Caixinha comercial</h4><div class="stick">Quer saber alguma coisa sobre o Código da Mama?<span>Deixe sua dúvida aqui...</span></div></div></div>
+</div>
+</div>
+
+<div class="day" id="d-sex">
+<div class="card"><span class="lbl">Sexta-feira</span><h2>Mostrar o produto por dentro</h2><p class="txt">Tornar o produto tangível. A mulher precisa visualizar o que está comprando.</p><div class="dh"><span class="chip">Percepção de valor</span></div><div class="feed"><small>Feed</small>O que toda gestante deveria saber sobre sua mama antes do nascimento do bebê.</div></div>
+<div class="card">
+<span class="lbl">Stories · o que mostrar</span>
+<div class="st"><span class="n">Story 1</span><div><h4>Dr. Marco abrindo a plataforma no computador</h4></div></div>
+<div class="st"><span class="n">Story 2</span><div><h4>Gravação de tela navegando pelos módulos</h4></div></div>
+<div class="st"><span class="n">Story 3</span><div><h4>Trecho de 15 a 30 segundos de uma aula interessante</h4></div></div>
+<div class="st"><span class="n">Story 4</span><div><h4>Materiais complementares, caso disponíveis</h4></div></div>
+<div class="st"><span class="n">Story 5</span><div><h4>Dr. Marco explicando por qual módulo uma gestante pode começar</h4></div></div>
+<div class="st"><span class="n">Story 6</span><div><h4>Link de compra</h4></div></div>
+</div>
+<div class="note"><b>Ideia para testar.</b> A esposa navega pela plataforma e mostra o curso pela perspectiva de uma mãe: quais aulas gostaria de ter assistido antes de ter as filhas e quais assuntos considera especialmente importantes. Tem uma força comercial diferente da apresentação feita pelo próprio médico.</div>
+</div>
+
+<div class="day" id="d-sab">
+<div class="card"><span class="lbl">Sábado</span><h2>Quebra de objeções</h2><p class="txt">Uma caixinha mais direcionada à venda. As perguntas abaixo servem como FAQ caso não venham espontaneamente. Não é necessário simular perguntas de seguidoras.</p><div class="stick" style="margin-top:16px">Está pensando em fazer o Código da Mama? O que você gostaria de saber antes?<span>Me pergunte aqui...</span></div></div>
+<div class="card qa"><span class="lbl">Perguntas estratégicas e respostas</span>
+<div><b>Estou com 12 semanas de gestação. Já posso fazer?</b><span>Pode! Você pode aproveitar esse período para aprender com calma e se preparar para a chegada do bebê.</span></div>
+<div><b>Meu bebê já nasceu. Ainda vale a pena?</b><span>Sim. O curso contempla diferentes momentos da amamentação, inclusive dificuldades que podem surgir depois do parto.</span></div>
+<div><b>O curso fala sobre mastite e fissuras?</b><span>Sim. Esses são assuntos importantes dentro do cuidado com a mama durante a amamentação.</span></div>
+<div><b>Sou mãe de primeira viagem. Vou conseguir entender?</b><span>Com certeza. Construí as aulas pensando nas mães, com uma linguagem acessível, mesmo quando falamos de assuntos médicos.</span></div>
+<div><b>Meu marido pode assistir comigo?</b><span>Claro! É muito importante que o parceiro também compreenda o que acontece nesse período.</span></div>
+<div><b>Quero começar o desmame. O curso pode me ajudar?</b><span>Sim. O desmame também faz parte da jornada que abordamos dentro do Código da Mama.</span></div>
+<div><b>Moro em outra cidade. Posso fazer?</b><span>Sim! O curso é online e você pode assistir de onde estiver.</span></div>
+<div><b>O curso substitui uma consulta?</b><span>Não. É um curso educativo de orientação médica. Situações individuais precisam de avaliação profissional.</span></div>
+<div><b>Por quanto tempo tenho acesso?</b><span class="fill">Informar o período de acesso contratado.</span></div>
+<div><b>Qual é o valor?</b><span class="fill">Informar o investimento, as condições de pagamento e disponibilizar o link.</span></div>
+</div>
+</div>
+
+<div class="day" id="d-dom">
+<div class="card"><span class="lbl">Domingo</span><h2>Uma conversa com as futuras mães</h2><p class="txt">Aproveitar o contexto familiar do domingo para uma comunicação mais pessoal.</p><div class="dh"><span class="chip">Conexão</span><span class="chip">Conversão</span></div></div>
+<div class="card">
+<span class="lbl">Stories</span>
+<div class="st"><span class="n">Story 1</span><div><h4>Momento em família</h4><p class="how">Um café da manhã, passeio ou algum momento espontâneo com as filhas.</p></div></div>
+<div class="st"><span class="n">Story 2</span><div><h4>Reflexão em vídeo</h4><p class="say q">“Depois que me tornei pai, muita coisa mudou na minha forma de cuidar das minhas pacientes. Passei a entender melhor as preocupações que existem dentro de casa, principalmente quando nasce um bebê e surgem tantas dúvidas. Uma das minhas maiores motivações ao criar o Código da Mama foi conseguir levar esse conhecimento também para as mulheres que não conseguem chegar até o meu consultório.”</p></div></div>
+<div class="st"><span class="n">Story 3</span><div><h4>Mensagens recebidas</h4><p class="how">Mensagens reais de mulheres interessadas, feedbacks sobre o curso ou comentários da semana, preservando a privacidade e observando as regras de publicidade médica.</p></div></div>
+<div class="st"><span class="n">Story 4</span><div><h4>CTA</h4><p class="say">Se você está vivendo ou se preparando para essa fase da maternidade, quero te convidar a conhecer o Código da Mama.</p><div class="stick">Inserir link de compra</div></div></div>
+</div>
+</div>
+</section>
+
+<style>
+.prog{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--soft)}
+.track{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+#reset{font:inherit;font-size:13px;font-weight:500;color:var(--soft);background:none;border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
+.grp h3{font-size:16px;margin-bottom:6px}
+.grp label{display:flex;gap:12px;align-items:center;min-height:46px;border-top:1px solid var(--line);cursor:pointer;font-size:15px}
+.grp label:first-of-type{border-top:0}
+.grp input{appearance:none;flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);margin:0;display:grid;place-items:center;cursor:pointer}
+.grp input:checked{background:var(--ink);border-color:var(--ink)}
+.grp input:checked::after{content:"";width:5px;height:10px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.grp input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.grp input:checked+span{color:var(--soft);text-decoration:line-through}
+</style>
+<section class="panel" id="bastidores" role="tabpanel" aria-labelledby="t-bastidores">
+<div class="card"><span class="lbl">Banco de bastidores</span><h2>Para o casal começar a separar hoje</h2><p class="txt" style="margin-bottom:18px">Enviar esta lista hoje mesmo. Dá para ir marcando aqui o que já foi separado.</p>
+<div class="prog"><div class="track"><i id="bar"></i></div><span id="count">0 de 15</span><button id="reset" type="button">Limpar</button></div></div>
+<div class="card grp"><h3>Acervo pessoal</h3>
+<label><input type="checkbox" id="b1"><span>Fotos da gestação da esposa</span></label>
+<label><input type="checkbox" id="b2"><span>Fotos das gêmeas recém-nascidas</span></label>
+<label><input type="checkbox" id="b3"><span>Fotos antigas do casal</span></label>
+<label><input type="checkbox" id="b4"><span>Registros da rotina familiar</span></label>
+</div>
+<div class="card grp"><h3>Acervo profissional</h3>
+<label><input type="checkbox" id="b5"><span>Dr. Marco chegando ao consultório</span></label>
+<label><input type="checkbox" id="b6"><span>Dr. Marco estudando</span></label>
+<label><input type="checkbox" id="b7"><span>Livros e materiais de mastologia</span></label>
+<label><input type="checkbox" id="b8"><span>Bastidores da rotina hospitalar, sem expor pacientes</span></label>
+</div>
+<div class="card grp"><h3>Acervo do Código da Mama</h3>
+<label><input type="checkbox" id="b9"><span>Bastidores das gravações</span></label>
+<label><input type="checkbox" id="b10"><span>Erros de gravação</span></label>
+<label><input type="checkbox" id="b11"><span>Fotos do dia de gravação</span></label>
+<label><input type="checkbox" id="b12"><span>Trechos das melhores aulas</span></label>
+<label><input type="checkbox" id="b13"><span>Gravação de tela da plataforma</span></label>
+<label><input type="checkbox" id="b14"><span>Materiais complementares do curso</span></label>
+<label><input type="checkbox" id="b15"><span>Vídeo espontâneo da esposa sobre o projeto</span></label>
+</div>
+</section>
+
+<style>
+.pf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:28px;align-items:center}
+.phone{background:var(--card2);border:1px solid var(--line);border-radius:28px;padding:22px 18px}
+.ph{display:flex;gap:14px;align-items:center}
+.av{flex:none;width:64px;height:64px;border-radius:50%;background:linear-gradient(140deg,light-dark(#e2d1bd,#4a3b30),var(--acc));display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:24px;color:#fff}
+.ph b{display:block;font-size:15px}
+.ph span{font-size:13px;color:var(--soft)}
+.bio{margin-top:14px;font-size:14px}
+.bio em{font-style:normal;color:var(--acc);font-weight:600}
+.blank{margin-top:6px;font-size:12.5px;color:var(--acc)}
+.hl{display:flex;gap:12px;margin:16px 0;overflow-x:auto}
+.hl div{flex:none;width:60px;text-align:center;font-size:11.5px;line-height:1.3;color:var(--soft)}
+.hl i{display:block;width:54px;height:54px;margin:0 auto 6px;border-radius:50%;background:var(--card);border:1px solid var(--line)}
+.pins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.pins div{aspect-ratio:4/5;border-radius:8px;background:var(--card);border:1px solid var(--line);padding:8px;display:flex;flex-direction:column;justify-content:flex-end;font-size:11px;line-height:1.3}
+.pins small{color:var(--acc);font-weight:600;font-size:10.5px}
+.list div{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.list div:first-child{border-top:0}
+.list small{display:block;color:var(--soft);font-size:13px}
+@media(max-width:720px){.pf{grid-template-columns:1fr}}
+</style>
+<section class="panel" id="perfil" role="tabpanel" aria-labelledby="t-perfil">
+<div class="card pf">
+<div>
+<span class="lbl">Antes do lançamento</span>
+<h2>Bio nova, já com o curso</h2>
+<p class="txt">A Cris já tinha previsto a alteração de bio incluindo mastologia e amamentação. Executamos agora, adaptando temporariamente a última linha para a venda do curso.</p>
+<div class="list" style="margin-top:18px">
+<div><small>Destaques</small>Código da Mama · Sobre mim · Amamentação · Consultas</div>
+<div><small>01 · Conexão</small>A história por trás do médico</div>
+<div><small>02 · Autoridade</small>Obstetrícia, mastologia e amamentação</div>
+<div><small>03 · Produto</small>Lançamento do Código da Mama</div>
+</div>
+</div>
+<div class="phone" aria-label="Prévia do perfil">
+<div class="ph"><div class="av">MF</div><div><b>Dr. Marco Fernandes</b><span>Ginecologista · Obstetra · Mastologista</span></div></div>
+<p class="bio">O médico que entende a mama da mulher antes, durante e depois da gestação.<br><em>Conheça o Código da Mama ↓</em></p>
+<p class="blank">Inserir CRM, RQEs correspondentes e link de compra</p>
+<div class="hl"><div><i style="background:var(--acc)"></i>Código da Mama</div><div><i></i>Sobre mim</div><div><i></i>Amamentação</div><div><i></i>Consultas</div></div>
+<div class="pins"><div><small>Conexão</small>A história por trás do médico</div><div><small>Autoridade</small>Obstetrícia, mastologia e amamentação</div><div><small>Produto</small>Lançamento do Código da Mama</div></div>
+</div>
+</div>
+</section>
+
+<style>
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.cr:first-child{border-top:0}
+.cr small{display:block;color:var(--soft);font-size:13px}
+.wk{display:flex;gap:4px}
+.wk i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.wk i.on{background:var(--acc)}
+</style>
+<section class="panel" id="depois" role="tabpanel" aria-labelledby="t-depois">
+<div class="card"><span class="lbl">Semana seguinte</span><h2>O Código da Mama não sai do perfil</h2><p class="txt">Retomamos o calendário editorial original da Cris, com uma rotina comercial permanente por cima dele.</p></div>
+<div class="card"><div id="cad"></div></div>
+<div class="note">Cada caixinha também funciona como mecanismo de venda contínua. Uma dúvida sobre fissura, produção de leite ou desmame gera uma resposta educativa e, quando fizer sentido, uma apresentação do curso.</div>
+</section>
+
+<footer style="padding:8px 0 40px;font-size:13px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:20px"><span>Preparado pela Fábrica para o Dr. Marco Fernandes e equipe</span><span>Confidencial</span></footer>
+</div>
+
+<script>
+{
+const tabs=[...document.querySelectorAll('.tab')];
+const show=id=>{tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);document.getElementById(t.getAttribute('aria-controls')).classList.toggle('on',on)})};
+tabs.forEach(t=>t.addEventListener('click',()=>{show(t.getAttribute('aria-controls'));try{history.replaceState(null,'','#'+t.getAttribute('aria-controls'))}catch(e){}}));
+const h=location.hash.slice(1);if(h&&document.getElementById(h)&&tabs.some(t=>t.getAttribute('aria-controls')===h))show(h);
+
+const dbs=[...document.querySelectorAll('.dbtn')];
+dbs.forEach(b=>b.addEventListener('click',()=>{dbs.forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);document.getElementById('d-'+x.dataset.d).classList.toggle('on',on)})}));
+
+const rows=[["Diariamente","Stories de rotina e autoridade",7],["5 vezes por semana","Conteúdos da linha editorial",5],["3 vezes por semana","Menção natural ao Código da Mama, com link",3],["2 vezes por semana","Caixinha de perguntas sobre amamentação",2],["1 vez por semana","Apresentação de uma aula ou assunto do curso",1],["Semanalmente","Análise de vendas, cliques e dúvidas comerciais",1]];
+document.getElementById('cad').innerHTML=rows.map(r=>`<div class="cr"><div><small>${r[0]}</small>${r[1]}</div><span class="wk" aria-label="${r[2]} de 7 dias">${Array.from({length:7},(_,i)=>`<i class="${i<r[2]?'on':''}"></i>`).join('')}</span></div>`).join('');
+
+const KEY='cdm-bastidores-v1';
+const boxes=[...document.querySelectorAll('.grp input')];
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const bar=document.getElementById('bar'),count=document.getElementById('count');
+const update=()=>{const n=boxes.filter(b=>b.checked).length;bar.style.width=(n/boxes.length*100)+'%';count.textContent=`${n} de ${boxes.length}`;const o={};boxes.forEach(b=>{if(b.checked)o[b.id]=1});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+boxes.forEach(b=>{b.checked=!!saved[b.id];b.addEventListener('change',update)});
+document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);update()});
+update();
+}
+</script>
+</body>
+</html>
